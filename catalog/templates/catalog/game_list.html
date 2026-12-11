@@ -1,0 +1,75 @@
+{% extends 'catalog/base.html' %}
+{% block title %}Каталог игр — GamerLog{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-baseline mb-4">
+    <h1 class="fw-bold mb-0">Каталог игр</h1>
+    <span class="text-secondary">Найдено: {{ games|length }}</span>
+</div>
+
+<form method="get" class="gamer-panel p-3 mb-4">
+    <div class="row g-2 align-items-center">
+        <div class="col-md-6">
+            <input type="text" name="q" value="{{ query }}" class="form-control"
+                placeholder="Название игры или студии...">
+        </div>
+        <div class="col-md-4">
+            <select name="genre" class="form-select">
+                <option value="">Все жанры</option>
+                {% for g in genres %}
+                {% if selected_genre == g.id %}
+                <option value="{{ g.id }}" selected>{{ g.name }}</option>
+                {% else %}
+                <option value="{{ g.id }}">{{ g.name }}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-gamer w-100">Найти</button>
+            {% if query or selected_genre %}
+            <a href="{% url 'game_list' %}" class="btn btn-outline-secondary ms-1" title="Сбросить">✕</a>
+            {% endif %}
+        </div>
+    </div>
+</form>
+
+<div class="row">
+    {% for game in games %}
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
+        <a href="{% url 'game_detail' game.pk %}" class="game-card-link text-decoration-none">
+            <div class="game-card h-100 d-flex flex-column">
+                <div class="game-card-poster">
+                    {% if game.image_url %}
+                    <img src="{{ game.image_url }}" alt="{{ game.title }}">
+                    {% endif %}
+                    <div class="game-card-overlay"></div>
+                    {% if game.metacritic_score %}
+                    <span class="game-score-badge">⭐ {{ game.metacritic_score }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="p-2 d-flex flex-column flex-grow-1">
+                    <h3 class="game-card-title text-truncate mb-1">{{ game.title }}</h3>
+                    <div class="d-flex flex-wrap gap-1 mb-2">
+                        {% for genre in game.genres.all %}
+                        <span class="genre-badge">{{ genre.name }}</span>
+                        {% endfor %}
+                    </div>
+                    <small class="text-secondary mt-auto text-truncate">
+                        <span>{{ game.release_year }}</span> &middot; <span>{{ game.developer.name }}</span>
+                    </small>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="gamer-panel p-5 text-center">
+            <p class="text-secondary mb-3">По выбранным фильтрам игр не найдено.</p>
+            <a href="{% url 'game_list' %}" class="btn btn-gamer">Сбросить фильтры</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

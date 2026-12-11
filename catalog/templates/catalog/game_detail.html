@@ -1,0 +1,63 @@
+{% extends 'catalog/base.html' %}
+{% block title %}{{ game.title }} — GamerLog{% endblock %}
+
+{% block content %}
+<div class="row g-4 align-items-start my-3">
+    <div class="col-md-4 col-lg-3">
+        {% if game.image_url %}
+        <img src="{{ game.image_url }}" class="img-fluid rounded-3 shadow" alt="{{ game.title }}">
+        {% else %}
+        <div class="gamer-panel p-5 text-center text-secondary">Нет обложки</div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-8 col-lg-9">
+        <h1 class="fw-bold text-white mb-3">{{ game.title }}</h1>
+
+        <div class="d-flex flex-wrap align-items-center mb-3" style="gap: 10px;">
+            {% if game.metacritic_score %}
+            <span class="px-2 py-1 rounded small font-weight-bold"
+                style="background-color: #1c1f27; border: 1px solid rgba(255,255,255,0.08); color: #f1f1f1;">
+                Рейтинг по Metacritic: ⭐ {{ game.metacritic_score }}
+            </span>
+            {% endif %}
+
+            <span class="px-2 py-1 rounded small font-weight-bold"
+                style="background-color: #1c1f27; border: 1px solid rgba(255,255,255,0.08); color: #f1f1f1;">
+                {% if game.is_released %}🟢 Вышла{% else %}🔴 Не вышла{% endif %}
+            </span>
+        </div>
+
+        <div class="d-flex flex-wrap mb-4" style="gap: 8px;">
+            {% for genre in game.genres.all %}
+            <span class="genre-badge px-2 py-1" style="font-size: 13px;">{{ genre.name }}</span>
+            {% endfor %}
+        </div>
+
+
+        <p class="fs-5 text-light mb-4" style="line-height: 1.6;">
+            {{ game.description|default:"Описание пока не добавлено." }}
+        </p>
+
+        <div class="mb-4" style="color: #b0b5c4;">
+            <p class="mb-1">
+                <strong class="text-white">Разработчик:</strong>
+                <span>{{ game.developer.name }}</span>
+                {% if game.developer.country %}
+                (<span>{{ game.developer.country }}</span>)
+                {% endif %}
+            </p>
+            <p class="mb-1">
+                <strong class="text-white">Год выхода:</strong>
+                <span>{{ game.release_year }}</span>
+            </p>
+            <p class="mb-0">
+                <strong class="text-white">Платформы:</strong>
+                <span>{{ game.platform }}</span>
+            </p>
+        </div>
+
+        <a href="{% url 'game_edit' game.pk %}" class="btn btn-gamer px-4">Редактировать</a>
+    </div>
+</div>
+{% endblock %}
