@@ -120,4 +120,8 @@ MAILERS = {
     },
 }
 
-CSRF_TRUSTED_ORIGINS = ["https://*.amvera.io"]
+CSRF_TRUSTED_ORIGINS = [
+    "https://gamerlog-django-yayaya.msk1.amvera.tech",
+    "https://*.amvera.tech",
+    "https://*.amvera.io",
+]
